@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Financial Markets Mock Quiz Trainer — Mock Quiz 2 (equities), Mock Quiz 3–8 (bonds, duration, term structure, forwards, cost of carry).">
+  <meta name="description" content="Financial Markets Mock Quiz Trainer — Mock Quiz 2 (equities), Mock Quiz 3–9 (bonds, duration, forwards, futures, cost of carry).">
   <title>Financial Markets Quiz Trainer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -75,6 +75,12 @@
               class="quiz-tab flex-1 min-h-[44px] px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition leading-snug text-slate-600 hover:bg-slate-50">
         <span class="sm:hidden">Mock Quiz 8 · Forwards</span>
         <span class="hidden sm:inline">Mock Quiz 8 — Forwards &amp; Cost of Carry</span>
+      </button>
+      <button type="button" role="tab" id="tab-quiz-9" aria-selected="false" aria-controls="panel-quiz"
+              onclick="switchQuiz('mock-quiz-9')"
+              class="quiz-tab flex-1 min-h-[44px] px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition leading-snug text-slate-600 hover:bg-slate-50">
+        <span class="sm:hidden">Mock Quiz 9 · Futures</span>
+        <span class="hidden sm:inline">Mock Quiz 9 — Futures &amp; Forward Rates</span>
       </button>
     </div>
     <p class="hidden sm:block text-xs text-slate-500 mt-2 text-center">Switch quizzes using the tabs above (single page — ready for Google Sites embed).</p>
@@ -219,6 +225,36 @@
           </button>
           <p id="numworks-solver-feedback-mock8" class="hidden text-[10px] text-emerald-600">Copied.</p>
           <pre id="numworks-solver-preview-mock8"
+               class="w-full text-[9px] sm:text-[10px] leading-snug overflow-x-auto p-2 rounded bg-slate-50/80 text-slate-600 border border-slate-100 max-h-36 sm:max-h-44"></pre>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <header id="header-quiz-9" class="hidden w-full max-w-4xl bg-white shadow-md rounded-xl p-3 sm:p-4 mb-3 sm:mb-4 border-t-4 border-orange-600">
+    <h1 class="text-base sm:text-lg font-bold text-slate-800 text-center mb-1 px-1">Mock Quiz 9 — Futures, Forward Rates &amp; Bond Forwards</h1>
+    <h2 class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-orange-600 mb-2 text-center">Reference Formulas</h2>
+    <div class="formula-scroll text-center text-xs sm:text-sm md:text-base text-slate-700 py-2 space-y-3">
+      <div>
+        <p class="text-xs sm:text-sm text-slate-600 mb-1">Futures payoff at maturity \(T\) (cash settlement):</p>
+        <div>$$\text{Payoff}_{\text{long}} = Q \times (S_T - F_0), \quad \text{Payoff}_{\text{short}} = Q \times (F_0 - S_T)$$</div>
+        <p class="text-[10px] sm:text-xs text-slate-500 mt-1">Closing out before \(T\) settles P&amp;L today — cash flow at \(T\) is \(0\).</p>
+      </div>
+      <div>$$(1+r_T)^T = (1+r_t)^t \times (1+f_{t \to T})^{(T-t)} \quad \Rightarrow \quad f_{t_1 \to t_2} = \frac{F_{t_2}}{F_{t_1}} - 1 \quad (t_2 - t_1 = 1 \text{ year})$$</div>
+      <div>$$F_{0,T} = \left(S_0 - \frac{I_1}{(1+r_1)}\right) \times (1+r_T)^T, \quad S_0 = \frac{C_1}{1+r_1} + \frac{C_2+N}{(1+r_2)^2}$$</div>
+    </div>
+    <div class="mt-2 pt-2 border-t border-orange-100/60">
+      <details class="text-left">
+        <summary class="cursor-pointer list-none text-center text-[10px] sm:text-[11px] text-slate-400 hover:text-orange-700 py-1 select-none">
+          NumWorks solver script
+        </summary>
+        <div class="mt-1.5 flex flex-col items-center gap-1">
+          <button type="button" onclick="copyNumworksSolver('mock9')"
+                  class="text-[10px] sm:text-[11px] text-slate-400 hover:text-orange-700 underline underline-offset-2">
+            Copy script
+          </button>
+          <p id="numworks-solver-feedback-mock9" class="hidden text-[10px] text-emerald-600">Copied.</p>
+          <pre id="numworks-solver-preview-mock9"
                class="w-full text-[9px] sm:text-[10px] leading-snug overflow-x-auto p-2 rounded bg-slate-50/80 text-slate-600 border border-slate-100 max-h-36 sm:max-h-44"></pre>
         </div>
       </details>
@@ -1302,6 +1338,144 @@
             }
           }
         ]
+      },
+      'mock-quiz-9': {
+        id: 'mock-quiz-9',
+        title: 'Mock Quiz 9',
+        questionCount: 5,
+        timerSeconds: 180,
+        theme: 'orange',
+        templates: [
+          {
+            id: 1,
+            title: 'Q1 — Futures Closed Out Before Maturity',
+            answerKind: 'integer',
+            generate: () => {
+              const isLong = Math.random() < 0.5;
+              const Q = Math.floor(Math.random() * 60) + 50;
+              const f0 = Math.floor(Math.random() * 25) + 35;
+              const fToday = f0 + Math.floor(Math.random() * 18) + 5;
+              const sT = fToday + Math.floor(Math.random() * 10) + 1;
+              const gainToday = Q * (isLong ? fToday - f0 : f0 - fToday);
+              const pos = isLong ? 'long' : 'short';
+              const close = isLong ? 'short' : 'long';
+              return {
+                text: `Last month you went <b>${pos}</b> in a cash-settled futures contract on <b>${Q} tons</b> of frozen orange juice at <b>F₀ = ${f0}</b> per ton; maturity is in one week. Today the futures price is <b>${fToday}</b> per ton and you <b>close out</b> by entering an equal <b>${close}</b> position at today's price. If at maturity the spot price is <b>${sT}</b> per ton, what is your <b>cash flow at maturity \(T\)</b>? <span class="text-sm font-semibold">Enter a whole number only (e.g. 0).</span>`,
+                target: 0,
+                params: { isLong, Q, f0, fToday, sT, gainToday, pos, close },
+                formula: '$$\\text{After closing out: no open position at } T \\Rightarrow \\text{Cashflow}_T = 0$$',
+                getSteps: (p) => [
+                  { caption: 'Close-out today', latex: `\\text{Gain settled today} = ${p.Q} \\times (${p.isLong ? `${p.fToday} - ${p.f0}` : `${p.f0} - ${p.fToday}`}) = ${p.gainToday}\\text{ (paid today)}` },
+                  { caption: 'Position at maturity', latex: `\\text{Net contracts at } T = 0 \\text{ (long + short offset)}` },
+                  { caption: 'Cash flow at T', latex: `\\text{Cashflow}_T = \\mathbf{0} \\quad (S_T = ${p.sT} \\text{ is irrelevant})` }
+                ]
+              };
+            }
+          },
+          {
+            id: 2,
+            title: 'Q2 — Short Futures Cash Flow at Maturity',
+            answerKind: 'integer',
+            generate: () => {
+              const Q = Math.floor(Math.random() * 50) + 30;
+              const f0 = Math.floor(Math.random() * 20) + 8;
+              const spotUp = Math.floor(Math.random() * 45) + 15;
+              const sT = f0 + spotUp;
+              const cf = Q * (f0 - sT);
+              return {
+                text: `You are <b>short</b> in a cash-settled futures contract on <b>${Q} tons</b> of frozen orange juice at <b>F₀ = ${f0}</b> per ton; maturity is in one week. If at \(T\) the spot price is <b>${sT}</b> per ton, what is your <b>cash flow at maturity</b>? <span class="text-sm font-semibold">Enter a whole number including the minus sign if negative (no commas or currency symbol).</span>`,
+                target: cf,
+                params: { Q, f0, sT, spotUp, cf },
+                formula: '$$\\text{Payoff}_{\\text{short}} = Q \\times (F_0 - S_T)$$',
+                getSteps: (p) => [
+                  { caption: 'Gain/loss per ton (short)', latex: `F_0 - S_T = ${p.f0} - ${p.sT} = ${p.f0 - p.sT}` },
+                  { caption: 'Total cash flow at T', latex: `\\text{Cashflow}_T = ${p.Q} \\times (${p.f0 - p.sT}) = \\mathbf{${p.cf}}` }
+                ]
+              };
+            }
+          },
+          {
+            id: 3,
+            title: 'Q3 — Long Futures Cash Flow at Maturity',
+            answerKind: 'integer',
+            generate: () => {
+              const Q = Math.floor(Math.random() * 50) + 50;
+              const f0 = Math.floor(Math.random() * 25) + 15;
+              const spotUp = Math.floor(Math.random() * 55) + 20;
+              const sT = f0 + spotUp;
+              const cf = Q * (sT - f0);
+              return {
+                text: `You are <b>long</b> in a cash-settled futures contract on <b>${Q} tons</b> of frozen orange juice at <b>F₀ = ${f0}</b> per ton; maturity is in one week. If at \(T\) the spot price is <b>${sT}</b> per ton, what is your <b>cash flow at maturity</b>? <span class="text-sm font-semibold">Enter a whole number only (no commas or currency symbol).</span>`,
+                target: cf,
+                params: { Q, f0, sT, spotUp, cf },
+                formula: '$$\\text{Payoff}_{\\text{long}} = Q \\times (S_T - F_0)$$',
+                getSteps: (p) => [
+                  { caption: 'Gain per ton (long)', latex: `S_T - F_0 = ${p.sT} - ${p.f0} = ${p.spotUp}` },
+                  { caption: 'Total cash flow at T', latex: `\\text{Cashflow}_T = ${p.Q} \\times ${p.spotUp} = \\mathbf{${p.cf}}` }
+                ]
+              };
+            }
+          },
+          {
+            id: 4,
+            title: 'Q4 — Implied 1-Year Forward Rate (Bond Forwards)',
+            answerKind: 'decimal',
+            decimals: 4,
+            generate: () => {
+              const t1 = Math.floor(Math.random() * 4) + 2;
+              const t2 = t1 + 1;
+              const f1 = Math.floor(Math.random() * 80) + 620;
+              const bump = (Math.floor(Math.random() * 35) + 18) / 1000;
+              const f2 = Math.round(f1 * (1 + bump) * 1000) / 1000;
+              const fRate = Math.pow(f2 / f1, 1 / (t2 - t1)) - 1;
+              return {
+                text: `A 10-year zero-coupon bond has two forward contracts today: <b>F<sub>${t1}</sub></b> (delivery in ${t1} years) trades at <b>${f1.toFixed(0)} €</b> and <b>F<sub>${t2}</sub></b> (delivery in ${t2} years) at <b>${f2.toFixed(0)} €</b> per bond. What is the <b>1-year forward interest rate</b> \(f_{${t1}\to${t2}}\) expected to prevail from year ${t1} to year ${t2}? <span class="text-sm font-semibold">Enter as a decimal with four digits (e.g. 3.69% → <b>0.0369</b>).</span>`,
+                target: fRate,
+                params: { t1, t2, f1, f2, fRate, bump },
+                formula: '$$F_{t_1} \\times (1+f_{t_1 \\to t_2})^{t_2-t_1} = F_{t_2} \\implies f_{t_1 \\to t_2} = \\frac{F_{t_2}}{F_{t_1}} - 1 \\quad (\\Delta t = 1)$$',
+                getSteps: (p) => [
+                  { caption: 'Growth factor over 1 year', latex: `1+f_{${p.t1}\\to${p.t2}} = \\frac{F_{${p.t2}}}{F_{${p.t1}}} = \\frac{${p.f2.toFixed(0)}}{${p.f1.toFixed(0)}} = ${(p.f2 / p.f1).toFixed(7)}` },
+                  { caption: 'Forward rate', latex: `f_{${p.t1}\\to${p.t2}} = ${(p.f2 / p.f1).toFixed(7)} - 1 = ${p.fRate.toFixed(8)}` },
+                  { caption: 'Answer format', latex: `\\text{enter } \\mathbf{${p.fRate.toFixed(4)}} \\text{ as a decimal}` }
+                ]
+              };
+            }
+          },
+          {
+            id: 5,
+            title: 'Q5 — Coupon Bond Forward (Months to Maturity)',
+            answerKind: 'currency',
+            decimals: 2,
+            generate: () => {
+              const C = Math.floor(Math.random() * 6) + 8;
+              const N = 100 + Math.floor(Math.random() * 3) * 10;
+              const bondYrs = 2;
+              const rPct = Math.floor(Math.random() * 4) + 4;
+              const r = rPct / 100;
+              const monthsOpts = [14, 15, 16, 17, 18, 20];
+              const months = monthsOpts[Math.floor(Math.random() * monthsOpts.length)];
+              const tFwd = months / 12;
+              const s0 = C / (1 + r) + (C + N) / Math.pow(1 + r, bondYrs);
+              let pvCpns = 0;
+              for (let t = 1; t <= bondYrs; t++) {
+                if (t <= tFwd) pvCpns += C / Math.pow(1 + r, t);
+              }
+              const f0 = (s0 - pvCpns) * Math.pow(1 + r, tFwd);
+              return {
+                text: `Bond B is a <b>${bondYrs}-year</b> coupon bond (annual coupon <b>${C}</b>, face value <b>${N}</b>). The yield curve is flat at <b>${rPct}%</b> per year. A forward on one bond matures in <b>${months} months</b>. What is the no-arbitrage forward delivery price \(F_{0,${months}\text{m}}\)? <span class="text-sm text-slate-500">(Round to 2 decimal places.)</span>`,
+                target: f0,
+                params: { C, N, bondYrs, rPct, r, months, tFwd, s0, pvCpns, f0 },
+                formula: '$$F_{0,T} = \\left(S_0 - \\sum_{t \\leq T} \\frac{C_t}{(1+r)^t}\\right) \\times (1+r)^T$$',
+                getSteps: (p) => [
+                  { caption: 'Spot price S₀', latex: `S_0 = \\frac{${p.C}}{1+${p.r.toFixed(2)}} + \\frac{${p.C}+${p.N}}{(1+${p.r.toFixed(2)})^2} = ${p.s0.toFixed(6)}\\text{ €}` },
+                  { caption: `PV of coupon(s) before ${p.months}m`, latex: `\\text{PV}(C) = ${p.pvCpns.toFixed(6)}\\text{ €}` },
+                  { caption: 'Carry-adjusted net spot', latex: `S_0 - \\text{PV}(C) = ${(p.s0 - p.pvCpns).toFixed(6)}\\text{ €}` },
+                  { caption: 'Forward price', latex: `F_{0,${p.months}\\text{m}} = ${(p.s0 - p.pvCpns).toFixed(4)} \\times (1+${p.r.toFixed(2)})^{${p.tFwd.toFixed(4)}} = \\mathbf{${p.f0.toFixed(2)}}\\text{ €}` }
+                ]
+              };
+            }
+          }
+        ]
       }
     };
 
@@ -1384,7 +1558,8 @@
       { id: 'mock-quiz-5', tabId: 'tab-quiz-5', headerId: 'header-quiz-5', activeTab: 'bg-amber-600 text-white' },
       { id: 'mock-quiz-6', tabId: 'tab-quiz-6', headerId: 'header-quiz-6', activeTab: 'bg-rose-600 text-white' },
       { id: 'mock-quiz-7', tabId: 'tab-quiz-7', headerId: 'header-quiz-7', activeTab: 'bg-sky-600 text-white' },
-      { id: 'mock-quiz-8', tabId: 'tab-quiz-8', headerId: 'header-quiz-8', activeTab: 'bg-emerald-600 text-white' }
+      { id: 'mock-quiz-8', tabId: 'tab-quiz-8', headerId: 'header-quiz-8', activeTab: 'bg-emerald-600 text-white' },
+      { id: 'mock-quiz-9', tabId: 'tab-quiz-9', headerId: 'header-quiz-9', activeTab: 'bg-orange-600 text-white' }
     ];
 
     const THEME_STYLES = {
@@ -1471,6 +1646,18 @@
         tag: 'bg-emerald-100 text-emerald-800',
         progressActive: 'bg-emerald-600',
         progressDone: 'bg-emerald-300'
+      },
+      orange: {
+        score: 'font-bold text-orange-700',
+        secondary: 'bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100',
+        validate: 'bg-orange-600 hover:bg-orange-700',
+        reveal: 'text-orange-700 hover:text-orange-900',
+        inputRing: 'focus:ring-orange-500',
+        correctionBorder: 'border-orange-100',
+        correctionFormula: 'bg-orange-50/50 border-orange-100',
+        tag: 'bg-orange-100 text-orange-800',
+        progressActive: 'bg-orange-600',
+        progressDone: 'bg-orange-300'
       }
     };
 
@@ -2203,11 +2390,120 @@ def main():
 main()
 `;
 
+    const MOCK9_PYTHON_SOLVER = `# Fin Markets Fast Solver (Tout en decimal) - Mock 9
+
+
+def q1():
+    print("\\n--- Q1 : Futures Cloture Avant T ---")
+    sens = input("Sens (L=Long / S=Short) : ").upper()
+    q = float(input("Quantite Q (ex: 92) : "))
+    f0 = float(input("Prix initial F0 (ex: 50) : "))
+    f_today = float(input("Prix cloture F (ex: 61) : "))
+
+    if sens == "L":
+        gain_today = q * (f_today - f0)
+    else:
+        gain_today = q * (f0 - f_today)
+
+    print("----------------------")
+    print("Gain aujourd'hui :", int(round(gain_today, 0)))
+    print("Cashflow en T = 0")
+
+
+def q2():
+    print("\\n--- Q2 : Cashflow Short Futures ---")
+    q = float(input("Quantite Q (ex: 44) : "))
+    f0 = float(input("Prix Futures F0 (ex: 12) : "))
+    st = float(input("Prix Spot ST (ex: 50) : "))
+
+    cf = q * (f0 - st)
+
+    print("----------------------")
+    print("Cashflow T =", int(round(cf, 0)))
+
+
+def q3():
+    print("\\n--- Q3 : Cashflow Long Futures ---")
+    q = float(input("Quantite Q (ex: 87) : "))
+    f0 = float(input("Prix Futures F0 (ex: 22) : "))
+    st = float(input("Prix Spot ST (ex: 71) : "))
+
+    cf = q * (st - f0)
+
+    print("----------------------")
+    print("Cashflow T =", int(round(cf, 0)))
+
+
+def q4():
+    print("\\n--- Q4 : Taux Forward f(t1->t2) ---")
+    t1 = float(input("Date t1 (ex: 3) : "))
+    f1 = float(input("Prix F_t1 (ex: 704) : "))
+    t2 = float(input("Date t2 (ex: 4) : "))
+    f2 = float(input("Prix F_t2 (ex: 730) : "))
+
+    f_rate = (f2 / f1) ** (1 / (t2 - t1)) - 1
+
+    print("----------------------")
+    print("f =", round(f_rate, 4))
+
+
+def q5():
+    print("\\n--- Q5 : Fwd Oblig (Mois) ---")
+    c = float(input("Coupon annuel C (ex: 10) : "))
+    n = float(input("Nominal N (ex: 110) : "))
+    t_bond = int(input("Mat Oblig (ans, ex: 2) : "))
+    r = float(input("Taux plat r (ex: 0.05) : "))
+    mois = float(input("Mat Fwd (mois, ex: 17) : "))
+
+    t_fwd = mois / 12.0
+    s0 = sum([c / ((1 + r) ** t) for t in range(1, t_bond + 1)]) + (
+        n / ((1 + r) ** t_bond)
+    )
+    pv_cpns = sum(
+        [c / ((1 + r) ** t) for t in range(1, t_bond + 1) if t <= t_fwd]
+    )
+
+    f0 = (s0 - pv_cpns) * ((1 + r) ** t_fwd)
+
+    print("----------------------")
+    print("S0 =", round(s0, 2))
+    print("F0 =", round(f0, 2))
+
+
+def main():
+    while True:
+        print("\\n=== FIN SOLVER (MOCK 9) ===")
+        print("1: Futures Cloture (CF=0)")
+        print("2: Cashflow Short Futures")
+        print("3: Cashflow Long Futures")
+        print("4: Taux Forward (F_t1, F_t2)")
+        print("5: Fwd Oblig (en mois)")
+        print("0: Quitter")
+
+        choix = input("Q# (0-5) : ")
+        if choix == "1":
+            q1()
+        elif choix == "2":
+            q2()
+        elif choix == "3":
+            q3()
+        elif choix == "4":
+            q4()
+        elif choix == "5":
+            q5()
+        elif choix == "0":
+            break
+
+
+main()
+`;
+
     const NUMWORKS_SOLVERS = {
       mock5: MOCK5_PYTHON_SOLVER,
       mock6: MOCK6_PYTHON_SOLVER,
       mock7: MOCK7_PYTHON_SOLVER,
-      mock8: MOCK8_PYTHON_SOLVER
+      mock8: MOCK8_PYTHON_SOLVER,
+      mock9: MOCK9_PYTHON_SOLVER
     };
 
     function initNumworksSolverPreviews() {
