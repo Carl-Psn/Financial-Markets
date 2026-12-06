@@ -1,15 +1,25 @@
 # Fin Markets Fast Solver (Options & Forwards) - Mock 10
 
 
-def q1_q2():
-    print("\n--- Q1/Q2 : Payoff Option Seule ---")
+def q1():
+    print("\n--- Q1 : Payoff Long Option ---")
     typ = input("Type (C=Call / P=Put) : ").upper()
-    sens = input("Sens (L=Long / S=Short) : ").upper()
     k = float(input("Strike K : "))
     st = float(input("Spot ST : "))
 
-    val = max(st - k, 0) if typ == "C" else max(k - st, 0)
-    payoff = val if sens == "L" else -val
+    payoff = max(st - k, 0) if typ == "C" else max(k - st, 0)
+
+    print("----------------------")
+    print("Payoff =", round(payoff, 2))
+
+
+def q2():
+    print("\n--- Q2 : Payoff Short Option ---")
+    typ = input("Type (C=Call / P=Put) : ").upper()
+    k = float(input("Strike K : "))
+    st = float(input("Spot ST : "))
+
+    payoff = -max(st - k, 0) if typ == "C" else -max(k - st, 0)
 
     print("----------------------")
     print("Payoff =", round(payoff, 2))
@@ -62,7 +72,6 @@ def q5():
     t2 = input("Type Opt2 (C/P, ex: P) : ").upper()
     k2 = float(input("Strike K2 (ex: 22) : "))
 
-    # Le maximum d'un payoff lineaire par morceaux se trouve sur un noeud (0, K1, K2) ou +inf
     candidats = [0.0, k1, k2, max(k1, k2) + 1000.0]
     best_st = 0.0
     max_payoff = -1e18
@@ -86,20 +95,23 @@ def q5():
 def main():
     while True:
         print("\n=== FIN SOLVER (MOCK 10) ===")
-        print("1: Payoff Option (Q1 & Q2)")
-        print("2: Fwd + Call + Put (Q3)")
-        print("3: Portefeuille 2 Opt (Q4)")
-        print("4: ST Payoff Max (Q5)")
+        print("1: Payoff Long Option")
+        print("2: Payoff Short Option")
+        print("3: Fwd + Call + Put")
+        print("4: Portefeuille 2 Options")
+        print("5: ST du Payoff Max")
         print("0: Quitter")
 
-        choix = input("Q# (0-4) : ")
+        choix = input("Q# (0-5) : ")
         if choix == "1":
-            q1_q2()
+            q1()
         elif choix == "2":
-            q3()
+            q2()
         elif choix == "3":
-            q4()
+            q3()
         elif choix == "4":
+            q4()
+        elif choix == "5":
             q5()
         elif choix == "0":
             break
